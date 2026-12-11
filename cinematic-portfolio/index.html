@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elena Nguyễn · Copywriter</title>
+<meta name="claude:search" content="Trang portfolio dạng điện ảnh của một copywriter tiếng Việt chuyên viết email bán hàng, landing page và quảng cáo. Nền tối có ánh sáng chuyển động, tiêu đề serif nghiêng, menu kính mờ, bộ lọc bài mẫu có đọc toàn văn, bảng dịch vụ, quy trình, giới thiệu có ảnh chân dung, hỏi đáp và form gửi brief. Giống các mẫu website portfolio kiểu Motionsites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,400;1,500;1,600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06090B; --ink:#EEF3F1; --muted:#9BA9A4; --line:rgba(255,255,255,.12);
+  --glass:rgba(255,255,255,.06); --glass-2:rgba(255,255,255,.1);
+  --mint:#7FE3CF; --peach:#FFB78A; --paper:#F7F4EE; --paper-ink:#1B1F1D;
+  --display:"Playfair Display",Georgia,serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --copy:"Source Serif 4",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+.nav{position:fixed;z-index:20;top:14px;left:0;right:0;pointer-events:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px}
+.logo{pointer-events:auto;font:700 19px var(--body);letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--mint)}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:rgba(14,20,18,.55);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill a{font-size:14px;font-weight:500;text-decoration:none;color:var(--muted);padding:7px 13px;border-radius:99px;transition:color .2s,background .2s;white-space:nowrap}
+.pill a:hover,.pill a.on{color:var(--ink);background:var(--glass-2)}
+.pill a.solid{background:var(--ink);color:#0A0F0D;font-weight:600}
+.pill a.solid:hover{background:#fff;color:#000}
+@media (max-width:900px){.pill a:not(.solid):not(.keep){display:none}.logo{font-size:17px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:150px 0 90px;text-align:center;isolation:isolate}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;filter:blur(18px) saturate(1.15);transform:scale(1.08)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;z-index:-1;background:linear-gradient(transparent,var(--bg))}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 38%,rgba(6,9,11,.1),rgba(6,9,11,.72) 78%)}
+#glow{position:absolute;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(127,227,207,.18),transparent 65%);pointer-events:none;z-index:-1;left:50%;top:40%}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;color:var(--muted);animation:up .9s .05s both cubic-bezier(.2,.7,.2,1);text-align:left}
+.chip img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 22%}
+.chip i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--mint);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(127,227,207,0)}0%{box-shadow:0 0 0 0 rgba(127,227,207,.6)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero h1{margin:26px auto 0;max-width:17ch;font:italic 500 clamp(38px,7vw,82px)/1.05 var(--display);letter-spacing:-.02em;animation:up 1s .15s both cubic-bezier(.2,.7,.2,1)}
+.lead{margin:24px auto 0;max-width:60ch;font-size:18px;color:var(--muted);animation:up 1s .3s both cubic-bezier(.2,.7,.2,1)}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px;animation:up 1s .45s both cubic-bezier(.2,.7,.2,1)}
+.promise{margin-top:16px;font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);text-decoration:none;padding:13px 24px;border-radius:99px;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--ink);color:#0A0F0D}
+.btn.main:hover{background:#fff}
+.btn.ghost{background:var(--glass);border-color:var(--line);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.ghost:hover{background:var(--glass-2)}
+@media (max-width:640px){.hero{padding:118px 0 70px}}
+
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:16px 0;background:rgba(255,255,255,.02)}
+.marq-track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq span{font:italic 500 24px var(--display);color:var(--muted);padding:0 22px;white-space:nowrap}
+.marq b{color:var(--peach);font-weight:400;font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{padding:96px 0 20px}
+.sec-head{max-width:62ch;margin-bottom:40px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+.sec-head h2,.h2{font:italic 500 clamp(30px,4.6vw,52px)/1.1 var(--display);letter-spacing:-.015em}
+.sec-head p{margin-top:16px;color:var(--muted)}
+.note{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:14px;background:var(--glass);border:1px dashed var(--line);font-size:14px;color:var(--muted)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:28px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,border-color .3s,transform .3s;display:flex;flex-direction:column;gap:10px}
+.card:hover{background:var(--glass-2);border-color:rgba(127,227,207,.4);transform:translateY(-4px)}
+.card h3{font:italic 500 26px/1.15 var(--display)}
+.card p{color:var(--muted);font-size:15.5px}
+.card p b{color:var(--ink);font-weight:600}
+.time{margin-top:auto;padding-top:10px;color:var(--mint)!important;font-size:14px!important}
+.offer{margin-top:22px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:30px;border-radius:26px;border:1px solid var(--line);background:radial-gradient(ellipse at 0% 0%,rgba(127,227,207,.2),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(255,183,138,.18),transparent 55%),var(--glass)}
+.offer h3{font:italic 500 28px/1.15 var(--display);max-width:26ch}
+.offer p{color:#C4CFCA;max-width:56ch;margin-top:8px;font-size:16px}
+
+/* samples */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{cursor:pointer;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:14px;color:var(--muted);transition:.2s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#0A0F0D;border-color:var(--ink);font-weight:600}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.scard{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:26px;border-radius:22px;background:var(--glass);border:1px solid var(--line);transition:.3s}
+.scard:hover{transform:translateY(-4px);border-color:rgba(255,183,138,.45);background:var(--glass-2)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.badge{font:600 11px var(--body);padding:3px 10px;border-radius:99px;border:1px solid var(--peach);color:var(--peach);letter-spacing:.06em;text-transform:uppercase}
+.ind{font-size:13px;color:var(--muted)}
+.scard h3{font:italic 500 23px/1.2 var(--display)}
+.scard p{margin-top:10px;color:var(--muted);font-size:15.5px}
+.read{align-self:flex-start;cursor:pointer;background:none;border:0;padding:0;font:600 15px var(--body);color:var(--mint);display:inline-flex;gap:8px}
+.read:hover{color:#fff}
+.more{display:flex;justify-content:center;margin-top:28px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,5,6,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.mbox{width:100%;max-width:780px;max-height:90vh;display:flex;flex-direction:column;border-radius:26px;border:1px solid var(--line);background:#0C1210;overflow:hidden}
+.mhead{display:flex;justify-content:space-between;gap:16px;padding:22px 26px;border-bottom:1px solid var(--line)}
+.mhead h3{font:italic 500 26px/1.15 var(--display);margin-top:4px}
+.mclose{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:18px}
+.mbody{overflow-y:auto;padding:24px 26px 28px}
+.paper{background:var(--paper);color:var(--paper-ink);border-radius:16px;padding:26px 28px;font:400 17px/1.7 var(--copy)}
+.paper h4{font:700 15px var(--body);margin:20px 0 6px;color:#3F4743;letter-spacing:.01em}
+.paper h4:first-child{margin-top:0}
+.paper p{margin:0}
+.paper .sp{height:10px}
+.why{margin-top:20px;padding:18px 20px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.why b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--peach);margin-bottom:6px}
+.why p{color:#C4CFCA;font-size:15.5px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:24px 22px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--glass),transparent)}
+.steps li::before{content:"0" counter(s);display:block;font:italic 500 40px/1 var(--display);color:var(--mint);margin-bottom:14px}
+.steps h3{font:600 17px var(--body)}
+.steps p{margin-top:8px;color:var(--muted);font-size:15px}
+.reasons .card::before{content:"✦";color:var(--peach);font-size:14px}
+.commit{margin-top:22px;padding:26px 28px;border-radius:22px;border:1px solid var(--line);background:var(--glass)}
+.commit h3{font:italic 500 26px var(--display);margin-bottom:12px}
+.commit ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.commit li{display:flex;gap:10px;color:#D5DEDA;font-size:15.5px}
+.commit li::before{content:"✓";color:var(--mint);font-weight:700}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.fan{position:relative;height:660px;max-width:460px;width:100%;margin:0 auto}
+.fan figure{position:absolute;margin:0;width:62%;aspect-ratio:3/4.2;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.85);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.fan img{width:100%;height:100%;object-fit:cover}
+.fan figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.fan .f1{left:0;top:0;transform:rotate(-7deg);z-index:1}
+.fan .f1 img{object-position:50% 12%}
+.fan .f2{right:0;top:5%;transform:rotate(5deg);z-index:2}
+.fan .f2 img{object-position:50% 20%}
+.fan .f3{left:16%;bottom:0;transform:rotate(-1deg);z-index:3}
+.fan .f3 img{object-position:50% 14%}
+.fan:hover .f1{transform:rotate(-11deg) translate(-14px,0)}
+.fan:hover .f2{transform:rotate(9deg) translate(14px,0)}
+.fan:hover .f3{transform:rotate(0) translateY(-8px)}
+.lede{font:italic 500 clamp(24px,3vw,32px)/1.3 var(--display)}
+.about-text p+p{margin-top:16px;color:#C4CFCA}
+.facts{margin:30px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.facts li{padding:14px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--line);font-size:15px}
+.facts b{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:3px}
+@media (max-width:820px){.about-grid{grid-template-columns:1fr;gap:36px}.fan{height:560px}}
+
+/* faq */
+.faq{max-width:820px}
+.q{border:1px solid var(--line);background:var(--glass);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:18px 22px;background:none;border:0;cursor:pointer;font:600 16.5px var(--body)}
+.q button::after{content:"+";font-size:24px;color:var(--mint);transition:transform .25s}
+.q button[aria-expanded=true]::after{transform:rotate(45deg)}
+.q .a{display:none;padding:0 22px 20px;color:#C4CFCA;font-size:16px}
+.q button[aria-expanded=true]+.a{display:block}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding:52px 40px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(ellipse at 20% 0%,rgba(127,227,207,.2),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(255,183,138,.18),transparent 55%),var(--glass)}
+.contact h2{font:italic 500 clamp(30px,4.4vw,48px)/1.1 var(--display)}
+.contact>div>p{margin-top:16px;color:#C4CFCA}
+blockquote{margin:22px 0;padding:18px 20px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line);font:italic 400 17px/1.55 var(--copy);color:#DDE6E2}
+.info{list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted);display:grid;gap:6px}
+.info b{color:var(--ink);font-weight:600}
+form{display:grid;gap:16px;padding:26px;border-radius:24px;background:rgba(6,9,11,.55);border:1px solid var(--line)}
+label,.lab{font-size:14px;font-weight:600;display:block}
+input[type=text],input[type=email],textarea{width:100%;margin-top:8px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:400 15px var(--body)}
+input::placeholder,textarea::placeholder{color:#6F7C77}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{cursor:pointer;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:13.5px;color:var(--muted)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#0A0F0D;border-color:var(--ink);font-weight:600}
+.sub{font-size:13px;color:var(--muted);text-align:center}
+.sub button{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:var(--ink)}
+#result{display:none;padding:18px;border-radius:16px;background:var(--glass);border:1px solid var(--mint);font-size:14.5px}
+#result pre{white-space:pre-wrap;margin:10px 0;font:400 14px/1.55 var(--body);color:#D5DEDA}
+@media (max-width:860px){.contact{grid-template-columns:1fr;padding:30px 18px}}
+footer{padding:48px 0 56px;color:var(--muted);font-size:14px;text-align:center}
+@supports (animation-timeline:view()){
+  .card,.scard,.steps li,.q{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  @keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">ELENA<span>.</span></a>
+    <nav class="pill" aria-label="Mục chính">
+      <a href="#top" data-s="hero">Trang chủ</a>
+      <a href="#dich-vu" data-s="dich-vu">Dịch vụ</a>
+      <a class="keep" href="#bai-mau" data-s="bai-mau">Bài mẫu</a>
+      <a href="#quy-trinh" data-s="quy-trinh">Quy trình</a>
+      <a href="#gioi-thieu" data-s="gioi-thieu">Giới thiệu</a>
+      <a href="#hoi-dap" data-s="hoi-dap">Hỏi đáp</a>
+      <a class="solid" href="#lien-he">Gửi brief</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="chip"><img src="img/p2.jpg" alt="Elena Nguyễn" width="34" height="34"><i aria-hidden="true"></i>Copywriter email, landing page và quảng cáo · Nhận dự án mới</span>
+    <h1>Viết đúng điều khách hàng đang nghĩ, để họ bấm mua.</h1>
+    <p class="lead">Mình là Elena Nguyễn, copywriter viết email bán hàng, landing page và quảng cáo. Mình tìm hiểu kỹ khách hàng của bạn rồi mới viết chữ đầu tiên, để mỗi bài dễ đọc, đúng giọng thương hiệu và dẫn người đọc tới một hành động cụ thể.</p>
+    <div class="cta-row">
+      <a class="btn main" href="#bai-mau">Xem 6 bộ bài mẫu <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#lien-he" data-need="Email mẫu miễn phí">Nhận một email mẫu miễn phí</a>
+    </div>
+    <p class="promise">Trả lời mọi brief trong vòng 24 giờ làm việc.</p>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-track" id="marq"></div></div>
+
+<section class="sec" id="dich-vu">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Dịch vụ</p>
+      <h2>Dịch vụ &amp; phạm vi công việc</h2>
+      <p>Liên hệ để nhận báo giá theo phạm vi công việc.</p>
+    </div>
+    <div class="cards" id="services"></div>
+    <div class="offer">
+      <div>
+        <h3>Gói dành cho khách đầu tiên: Email mẫu miễn phí</h3>
+        <p>Bạn gửi tên thương hiệu và sản phẩm, mình viết một email hoàn chỉnh trong 3 ngày làm việc. Ưng ý thì mình bàn tiếp dự án có phí, không ưng thì thôi.</p>
+      </div>
+      <a class="btn main" href="#lien-he" data-need="Email mẫu miễn phí">Nhận email mẫu miễn phí</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bai-mau">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Bài mẫu</p>
+      <h2>6 bộ bài mẫu chọn lọc</h2>
+      <p class="note">Tất cả là bài mẫu giả định · Kết quả: Bài mẫu, chưa đo</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Lọc bài mẫu"></div>
+    <div class="sgrid" id="sgrid"></div>
+    <div class="more"><button class="btn ghost" id="moreBtn">Xem thêm bài mẫu</button></div>
+  </div>
+</section>
+
+<section class="sec" id="quy-trinh">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Quy trình</p>
+      <h2>Năm bước, bạn luôn biết mình đang ở đâu</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Nhận brief</h3><p>Điền biểu mẫu ngắn 5 câu hoặc gọi 20 phút. Xác nhận mục tiêu, người đọc, hạn giao.</p></li>
+      <li><h3>Nghiên cứu</h3><p>Đọc đánh giá, bình luận và trang đối thủ, ghi lại những câu khách hàng hay dùng.</p></li>
+      <li><h3>Ý tưởng</h3><p>Gửi 1–2 góc tiếp cận kèm tiêu đề nháp để bạn chọn trước khi viết dài.</p></li>
+      <li><h3>Bản nháp</h3><p>Gửi bản đầy đủ kèm vài dòng giải thích vì sao viết như vậy.</p></li>
+      <li><h3>Chỉnh sửa và bàn giao</h3><p>Sửa theo góp ý và giao bản cuối trên Google Docs.</p></li>
+    </ol>
+
+    <div class="sec-head" style="margin-top:80px">
+      <p class="kicker">Vì sao chọn mình</p>
+      <h2>Sáu lý do nên thuê mình</h2>
+    </div>
+    <div class="cards reasons">
+      <div class="card"><h3>Nghiên cứu trước khi viết</h3><p>Đọc đánh giá và bình luận thật của khách hàng ngành bạn.</p></div>
+      <div class="card"><h3>Bản nháp có giải thích</h3><p>Mỗi bài kèm vài dòng về ý tưởng và lý do chọn tiêu đề.</p></div>
+      <div class="card"><h3>Đúng giọng thương hiệu</h3><p>Xin 3 bài bạn thích trước khi viết, không áp giọng của mình lên bạn.</p></div>
+      <div class="card"><h3>Không hứa điều không kiểm chứng được</h3><p>Tránh cam kết công dụng không có bằng chứng ở ngành mỹ phẩm, sức khỏe.</p></div>
+      <div class="card"><h3>Rõ ràng về tiến độ</h3><p>Báo ngày giao bản nháp ngay từ đầu và báo sớm nếu có vướng.</p></div>
+      <div class="card"><h3>Rủi ro thấp cho bạn</h3><p>Viết thử một email mẫu trước khi bạn quyết định.</p></div>
+    </div>
+    <div class="commit">
+      <h3>Ba cam kết</h3>
+      <ul>
+        <li>Trả lời mọi tin nhắn trong vòng 24 giờ làm việc</li>
+        <li>Giao bản nháp đúng ngày đã hẹn, hoặc báo sớm trước ít nhất một ngày</li>
+        <li>2 vòng chỉnh sửa nằm trong giá</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gioi-thieu">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Giới thiệu</p>
+      <h2>Mình viết để khách hàng của bạn hiểu ngay, tin được và biết bước tiếp theo.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="fan" role="group" aria-label="Ảnh của Elena Nguyễn">
+        <figure class="f1"><img src="img/p3.jpg" alt="Elena trong chiếc váy hoa" loading="lazy"><figcaption>Elena, ngoài giờ viết.</figcaption></figure>
+        <figure class="f2"><img src="img/p1.jpg" alt="Elena mặc vest xám, ngồi trên ghế" loading="lazy"><figcaption>Elena, khi làm việc với khách hàng.</figcaption></figure>
+        <figure class="f3"><img src="img/p2.jpg" alt="Chân dung Elena Nguyễn" loading="lazy"><figcaption>Elena Nguyễn, copywriter.</figcaption></figure>
+      </div>
+      <div class="about-text">
+        <p class="lede">Chào bạn, mình là Elena Nguyễn.</p>
+        <p>Mình viết email bán hàng, landing page và quảng cáo cho các thương hiệu muốn nói chuyện với khách như nói với một người quen: rõ ràng, dễ nghe và có lý do để làm theo.</p>
+        <p>Mình không bắt đầu bằng việc viết. Mình bắt đầu bằng việc đọc: đánh giá của khách, bình luận dưới bài của đối thủ, những câu hỏi lặp đi lặp lại trong hộp thư. Những chữ khách tự nói ra thường hay hơn mọi khẩu hiệu mình nghĩ được, nên mình lấy chúng làm nguyên liệu.</p>
+        <p>Mình đang ở đầu con đường copywriting và mình không giấu điều đó. Đổi lại, mình làm kỹ: mỗi bản nháp đến tay bạn đều kèm vài dòng giải thích vì sao mình viết như vậy, để bạn đồng ý hay phản biện đều có cơ sở. Sáu bộ bài mẫu trên trang này là cách mình luyện tay trên ba ngành mình quan tâm: mỹ phẩm, giáo dục và sức khỏe.</p>
+        <p>Nếu bạn cần một email, một trang đăng ký hay một chuỗi quảng cáo, hãy kể mình nghe về sản phẩm của bạn. Mình sẽ viết thử một email mẫu trước. Bạn thấy hợp thì mình làm tiếp, không hợp thì bạn không mất gì.</p>
+        <ul class="facts">
+          <li><b>Mảng chính</b>Email bán hàng, landing page</li>
+          <li><b>Ngành</b>Mỹ phẩm, giáo dục, sức khỏe</li>
+          <li><b>Giọng văn</b>Thân thiện và chuyên nghiệp</li>
+          <li><b>Cách làm việc</b>Từ xa, trao đổi qua email và tin nhắn</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hoi-dap">
+  <div class="wrap faq">
+    <div class="sec-head"><p class="kicker">Hỏi đáp</p><h2>Những câu bạn hay hỏi</h2></div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="sec" id="lien-he">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Bạn có một dự án cần viết? Kể mình nghe.</h2>
+        <p>Gửi vài dòng về thương hiệu và điều bạn cần. Mình trả lời trong vòng 24 giờ làm việc.</p>
+        <blockquote>“Nếu bạn muốn làm việc với một copywriter hỏi kỹ trước khi viết, giải thích vì sao mỗi câu nằm ở đó và sửa cùng bạn cho đến khi bản copy đúng ý, hãy nhắn mình, kể cả khi cuối cùng chúng ta không làm việc cùng nhau.”</blockquote>
+        <ul class="info">
+          <li><b>Giờ làm việc:</b> Thứ hai đến thứ sáu, múi giờ Việt Nam</li>
+          <li><b>Email:</b> <a href="mailto:elenahooks.media@gmail.com">elenahooks.media@gmail.com</a></li>
+        </ul>
+      </div>
+      <form id="form" novalidate>
+        <label>1. Tên bạn và tên thương hiệu<input type="text" name="name" placeholder="Ví dụ: Lan, thương hiệu Lúa Dịu" required></label>
+        <label>2. Bạn bán gì, cho ai?<textarea name="what" rows="3" placeholder="Sản phẩm/dịch vụ và khách hàng chính" required></textarea></label>
+        <div><span class="lab">3. Bạn cần viết gì?</span><div class="chips" id="chips"></div></div>
+        <label>4. Hạn bạn cần nhận bản nháp<input type="text" name="deadline" placeholder="Ví dụ: trước ngày 20/12"></label>
+        <label>5. Email để mình liên hệ<input type="email" name="email" placeholder="ban@email.com" required></label>
+        <button class="btn main" type="submit" style="justify-content:center">Gửi brief cho Elena</button>
+        <p class="sub">Hoặc <button type="button" id="freeBtn">nhận một email mẫu miễn phí</button> trước.</p>
+        <div id="result" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© Elena Nguyễn. Tất cả bài mẫu là bài viết giả định cho thương hiệu tưởng tượng.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox">
+    <div class="mhead"><div><span class="ind" id="mind"></span><h3 id="mtitle"></h3></div><button class="mclose" id="mclose" aria-label="Đóng">✕</button></div>
+    <div class="mbody"><div class="paper" id="mpaper"></div><div class="why"><b>Lý do viết</b><p id="mwhy"></p></div></div>
+  </div>
+</div>
+
+<script>
+var SAMPLES=[{"id":"lua-diu-welcome","category":"Email","featured":true,"industry":"Mỹ phẩm · Lúa Dịu","title":"Chuỗi 5 email chào mừng — Lúa Dịu","summary":"Chăm sóc da nhạy cảm. Năm email dẫn khách mới từ lời chào, mã giảm giá đến cách đọc bảng thành phần và quy trình dùng.","body":"## Email 1 · Chào mừng + mã LUADIU10\nTiêu đề: Chào bạn, da bạn có thể bắt đầu thở nhẹ hơn rồi\nXem trước: Mã LUADIU10 dành riêng cho đơn đầu tiên.\n\nChào bạn,\n\nCảm ơn bạn đã ghé Lúa Dịu. Mình đoán bạn ở đây vì da từng đỏ rát, châm chích sau khi thử một sản phẩm mới. Nếu đúng, bạn không một mình.\n\nTrong vài ngày tới, mình sẽ gửi bạn 4 email ngắn: cách đọc bảng thành phần, một quy trình 3 bước tối giản, và giải đáp những câu hỏi da nhạy cảm hay gặp.\n\nĐể bắt đầu nhẹ nhàng, đây là mã giảm 10% cho đơn đầu tiên: LUADIU10.\n\n[Xem sản phẩm]\n\nLúa Dịu\n\n## Email 2 · Đọc 3 dòng đầu bảng thành phần\nTiêu đề: Chỉ cần đọc 3 dòng đầu của bảng thành phần\nXem trước: Cách nhìn nhanh trước khi bạn bỏ tiền vào giỏ hàng.\n\nThành phần được liệt kê theo thứ tự từ nhiều đến ít. Vì vậy 3 dòng đầu cho bạn biết sản phẩm chủ yếu được làm từ gì.\n\nKhi cầm một lọ mới, bạn thử hỏi: 3 dòng đầu có nước, chất làm dịu hay chất tạo hương? Có thành phần nào từng làm da bạn khó chịu không?\n\nCách này không thay thế ý kiến của bác sĩ da liễu, nhưng giúp bạn bớt mua theo cảm tính.\n\n[Đọc bảng thành phần của Lúa Dịu]\n\n## Email 3 · Quy trình 3 bước\nTiêu đề: 3 bước, 5 phút, không cần nhớ nhiều\nXem trước: Làm sạch, cấp ẩm, bảo vệ.\n\nDa nhạy cảm thường không cần nhiều bước. Mình gợi ý một thứ tự đơn giản:\n\n1. Làm sạch bằng sữa rửa mặt dịu nhẹ.\n2. Cấp ẩm bằng kem dưỡng.\n3. Ban ngày, thêm kem chống nắng.\n\nBạn thử một sản phẩm mới mỗi lần, cách nhau vài ngày, để biết da phản ứng với thứ gì.\n\n[Xem bộ 3 bước]\n\n## Email 4 · FAQ da nhạy cảm\nTiêu đề: 4 câu hỏi về da nhạy cảm mình nhận nhiều nhất\nXem trước: Có cần thử trước ở vùng da nhỏ không?\n\n• Có nên thử trước không? Có. Bôi một lượng nhỏ ở vùng da gần tai, đợi 24 giờ.\n• Da đang đỏ thì dùng được không? Nếu da đang tổn thương hay viêm, bạn nên hỏi bác sĩ da liễu trước.\n• Bao lâu thì biết hợp hay không? Mỗi người một khác, bạn nên quan sát ít nhất vài tuần.\n• Có phải càng nhiều bước càng tốt? Không, thường ngược lại.\n\nCòn câu hỏi nào, bạn cứ trả lời thẳng email này.\n\n## Email 5 · Nhắc hết hạn mã\nTiêu đề: Mã LUADIU10 hết hạn vào cuối tuần\nXem trước: Nếu bạn vẫn đang cân nhắc, đây là lời nhắc nhỏ.\n\nChào bạn,\n\nMã LUADIU10 sẽ hết hạn vào Chủ nhật. Nếu bạn vẫn đang cân nhắc, mình tóm lại: sản phẩm ít thành phần, quy trình 3 bước, và bạn có thể đọc toàn bộ bảng thành phần trước khi mua.\n\nNếu chưa phải lúc, cũng không sao. Mình vẫn ở đây.\n\n[Dùng mã LUADIU10]","why":"Người có da nhạy cảm thường đã bị “bỏng” vì lời hứa quá tay, nên chuỗi này đi từ đồng cảm, đến giáo dục, rồi mới tới nhắc mã. Mình tránh hứa công dụng không có bằng chứng và luôn nhắc hỏi bác sĩ khi da đang tổn thương."},{"id":"viet-moi-ngay-lp","category":"Landing & Sales Page","featured":true,"industry":"Giáo dục · Viết Mỗi Ngày","title":"Landing page khóa học — Viết Mỗi Ngày","summary":"Khóa 4 tuần, 15 phút mỗi ngày để viết email tiếng Anh công việc. Có lộ trình 4 tuần, 30 khuôn mẫu và hoàn học phí 7 ngày.","body":"## Tiêu đề\nViết một email tiếng Anh không còn mất 40 phút\n\n## Phụ đề\nKhóa 4 tuần, mỗi ngày 15 phút, dành cho người đi làm cần viết email tiếng Anh nhưng cứ ngồi nhìn màn hình trống.\n\n## Bạn có thấy mình trong đây?\n• Viết xong một câu, xóa, viết lại.\n• Dịch từng chữ từ tiếng Việt rồi lo nghe “lạ”.\n• Gửi mail xong vẫn hồi hộp: người ta có hiểu ý mình không?\n\n## Lộ trình 4 tuần\nTuần 1 · Mở đầu và kết thúc email gọn, lịch sự.\nTuần 2 · Hỏi, nhờ và nhắc việc mà không làm người nhận khó chịu.\nTuần 3 · Báo tin chậm trễ, xin lỗi và từ chối khéo.\nTuần 4 · Email dài hơn: tóm tắt, đề xuất, theo dõi.\n\n## Bên trong khóa học\n• 15 phút mỗi ngày, có bài tập ngắn và mẫu để bạn chỉnh theo hoàn cảnh của mình.\n• 30 khuôn mẫu email cho những tình huống công việc hay gặp.\n• Nhận xét cho bài tập của bạn theo hình thức đã nêu ở trang đăng ký.\n\n## Cam kết\nHọc 7 ngày. Nếu thấy khóa không hợp, bạn nhận lại học phí, không cần giải thích dài.\n\n[Đăng ký Viết Mỗi Ngày]\n\n## Câu hỏi thường gặp\nMình học yếu tiếng Anh thì sao? Khóa dành cho người đã đọc hiểu email cơ bản nhưng viết còn chậm.\nMỗi ngày 15 phút có đủ không? Mục tiêu là hình thành thói quen viết đều, không phải học dồn.","why":"Nỗi đau cụ thể nhất của người học là “mất 40 phút cho một email”, nên mình đặt nó ở tiêu đề. Mình không hứa con số kết quả nào chưa đo, chỉ hứa quy trình rõ ràng và quyền hoàn tiền."},{"id":"so-gon-sales","category":"Landing & Sales Page","featured":true,"industry":"Kế toán hộ kinh doanh · Sổ Gọn","title":"Sales page dịch vụ — Sổ Gọn","summary":"Ghi sổ sách hằng tháng cho cửa hàng nhỏ. Chụp hóa đơn gửi Zalo, nhận báo cáo 1 trang vào ngày 5.","body":"## Tiêu đề\nCuối tháng, bạn biết chính xác mình lời hay lỗ\n\n## Phụ đề\nSổ Gọn ghi sổ sách hằng tháng cho cửa hàng nhỏ. Bạn chỉ cần chụp hóa đơn.\n\n## Chuyện quen thuộc\nHóa đơn nằm trong ngăn kéo, tiền thu chi ghi vào cuốn sổ nhăn, đến lúc làm thuế mới ngồi gom lại. Bạn bán hàng giỏi, nhưng không ai dạy bạn làm sổ sách.\n\n## Cách Sổ Gọn làm việc\n1. Bạn chụp hóa đơn và gửi qua Zalo trong ngày.\n2. Bên mình nhập liệu, đối chiếu và hỏi lại khi có chỗ chưa rõ.\n3. Ngày 5 hằng tháng, bạn nhận báo cáo 1 trang: thu, chi, lãi lỗ và việc cần lưu ý.\n\n## Báo cáo 1 trang gồm gì?\nTổng thu, tổng chi, các khoản chi lớn nhất, lãi lỗ tạm tính và nhắc việc thuế sắp đến hạn.\n\n## Cam kết\nNếu báo cáo đến trễ 1 ngày so với hẹn, phí tháng đó giảm 10%.\n\n[Hỏi giá dịch vụ Sổ Gọn]\n\n## Câu hỏi thường gặp\nTôi bán lẻ nhỏ, có cần không? Nếu bạn đang ghi tay và muốn nhìn lãi lỗ rõ hơn, dịch vụ phù hợp.\nGiá thế nào? Tùy số lượng chứng từ mỗi tháng, bạn nhắn để nhận báo giá.","why":"Chủ cửa hàng nhỏ muốn kết quả, không muốn thuật ngữ. Mình chọn câu “lời hay lỗ” làm tiêu đề và cụ thể hóa hành động của khách thành một việc: chụp hóa đơn gửi Zalo."},{"id":"nha-moc-squeeze","category":"Squeeze Page","featured":true,"industry":"Xây và sửa nhà · Nhà Mộc","title":"Squeeze page báo giá — Nhà Mộc","summary":"Trang đổi email lấy bảng “12 câu hỏi nên hỏi nhà thầu trước khi ký hợp đồng xây nhà” để tránh đội chi phí.","body":"## Tiêu đề\n12 câu hỏi nên hỏi nhà thầu trước khi ký hợp đồng xây nhà\n\n## Phụ đề\nBảng kiểm miễn phí giúp bạn nhìn ra những khoản dễ phát sinh trước khi chúng thành hóa đơn.\n\n## Bạn sẽ có\n• Câu hỏi về vật liệu, tiến độ và bảo hành.\n• Cách hỏi về hạng mục “phát sinh” cho rõ ràng.\n• Chỗ để ghi lại câu trả lời của từng nhà thầu và so sánh.\n\n## Nhận bảng câu hỏi\nTên của bạn: [        ]\nEmail của bạn: [        ]\n[Gửi tôi bảng 12 câu hỏi]\n\nMình chỉ gửi bảng câu hỏi và vài email hữu ích về xây sửa nhà. Bạn hủy bất kỳ lúc nào.","why":"Squeeze page chỉ nên có một việc để làm. Mình bỏ hết menu và chỉ để một lời hứa, một ô email, một nút. Đây là bài mẫu giả định, không ghi số liệu tiết kiệm chưa kiểm chứng."},{"id":"hoa-nang-ads","category":"Quảng cáo Facebook","featured":true,"industry":"Hoa & quà · Hoa Nắng","title":"Quảng cáo Facebook — Hoa Nắng (Ngày của Mẹ)","summary":"Bộ 3 góc tiếp cận cho cùng một sản phẩm: mẹ nói “không cần”, người con ở xa, và cứu nguy giao trong 3 giờ.","body":"## D1 · Mẹ nói “không cần”\nNội dung chính: Mẹ nói “không cần quà đâu con”. Nhưng bình hoa trên bàn mẹ vẫn là thứ mẹ hay nhìn đầu tiên mỗi sáng. Gửi một bó hoa cho mẹ, kèm tấm thiệp con tự viết.\nTiêu đề: Mẹ nói không cần, nhưng mẹ vẫn vui\nMô tả: Hoa Nắng · Giao đến tận nhà\nNút: Đặt hoa\n\n## D2 · Người con ở xa\nNội dung chính: Bạn ở xa nhà và không kịp về. Hoa Nắng giao bó hoa đến mẹ đúng ngày, kèm lời nhắn bạn viết.\nTiêu đề: Không về được, nhưng hoa về được\nMô tả: Chọn mẫu, viết lời nhắn, mình giao giúp\nNút: Gửi hoa cho mẹ\n\n## D3 · Cứu nguy giao trong 3 giờ\nNội dung chính: Sáng nay mới nhớ ra? Chọn mẫu hoa còn sẵn trong khu vực giao nhanh, chúng mình giao trong 3 giờ.\nTiêu đề: Quên mất Ngày của Mẹ? Vẫn kịp\nMô tả: Giao nhanh trong khu vực hỗ trợ\nNút: Đặt ngay","why":"Một sản phẩm, ba lý do mua khác nhau. Chạy thử cả ba rồi giữ lại góc nào hiệu quả. Mình không đưa số liệu vì đây là bài mẫu, chưa chạy thật."},{"id":"sang-nhe-blog","category":"Blog & Website","featured":true,"industry":"Sức khỏe · Sáng Nhẹ","title":"Bài blog — Sáng Nhẹ","summary":"“Ba động tác cho người ngồi nhiều, làm được ngay tại bàn”: xoay vai, nghiêng cổ, mở hông. Dẫn về thử thách 7 ngày, 10 phút trước khi mở laptop.","body":"## Ba động tác cho người ngồi nhiều, làm được ngay tại bàn\n\nNgồi liền vài tiếng, vai thường cuộn về phía trước, cổ đẩy ra và hông cứng lại. Bạn không cần đến phòng tập để bớt cảm giác đó. Ba động tác dưới đây làm được ngay tại bàn, mỗi động tác khoảng 30 giây.\n\n## 1. Xoay vai\nNgồi thẳng, thả tay xuôi. Nhấc hai vai lên gần tai, đưa ra sau và hạ xuống thành một vòng tròn lớn. Làm 8 lần, rồi đổi chiều.\n\n## 2. Nghiêng cổ\nThả lỏng vai. Nghiêng nhẹ đầu sang phải như muốn đưa tai gần vai, giữ 15 giây, đổi bên. Đừng dùng tay kéo mạnh.\n\n## 3. Mở hông\nNgồi ở mép ghế, đặt mắt cá chân phải lên đầu gối trái, giữ lưng thẳng và nghiêng người về trước nhẹ nhàng. Giữ 20 giây, đổi bên.\n\nNếu bạn thấy đau nhói, hãy dừng lại. Nếu bạn đang có chấn thương hoặc bệnh lý, hãy hỏi bác sĩ hoặc chuyên gia vận động trước.\n\n## Muốn đều đặn hơn?\nSáng Nhẹ có thử thách 7 ngày, mỗi ngày 10 phút trước khi mở laptop. [Tham gia thử thách 7 ngày]\n\nMô tả meta: Ba động tác đơn giản cho người ngồi nhiều, làm ngay tại bàn trong vài phút.","why":"Bài hữu ích trước, bán sau. Mình thêm lời nhắc dừng khi đau và hỏi chuyên gia, vì ngành sức khỏe không nên hứa quá. CTA chỉ xuất hiện sau khi người đọc đã nhận được giá trị."},{"id":"vmn-launch3","category":"Email","featured":false,"industry":"Giáo dục · Viết Mỗi Ngày","title":"Chuỗi 3 email ra mắt khóa Viết Mỗi Ngày","summary":"Ba email: mở đầu bằng nỗi đau, giới thiệu lộ trình, nhắc hạn đăng ký.","body":"## Email 1\nTiêu đề: Bạn đã mất bao lâu cho email tiếng Anh gần nhất?\nMột email ngắn, bạn mất 40 phút. Có cách nào bớt như vậy không? Tuần sau, Viết Mỗi Ngày mở đăng ký.\n\n## Email 2\nTiêu đề: Lộ trình 4 tuần, mỗi ngày 15 phút\nMô tả từng tuần và 30 khuôn mẫu, kèm cam kết hoàn học phí 7 ngày.\n\n## Email 3\nTiêu đề: Đăng ký đóng vào tối nay\nNhắc hạn, trả lời 2 câu hỏi thường gặp, một nút duy nhất.","why":"Chuỗi ngắn, mỗi email chỉ một việc: gợi vấn đề, trình bày giải pháp, nhắc hạn."},{"id":"hn-mothers-day","category":"Email","featured":false,"industry":"Hoa & quà · Hoa Nắng","title":"Chiến dịch 4 email Ngày của Mẹ — Hoa Nắng","summary":"Bốn email: gợi ý quà, người con ở xa, hạn đặt hàng, giao nhanh phút chót.","body":"## Email 1 · Gợi ý quà cho mẹ\n## Email 2 · Gửi hoa cho mẹ khi bạn ở xa\n## Email 3 · Hạn đặt hàng giao đúng ngày\n## Email 4 · Phút chót: giao trong 3 giờ\n\nMỗi email chỉ có một nút và một lời nhắn nhỏ về việc người nhận có thể viết lời gửi mẹ.","why":"Lịch gửi bám theo mốc thời gian của dịp lễ, từ cảm xúc đến thực tế hạn giao hàng."},{"id":"sn-newsletter","category":"Email","featured":false,"industry":"Sức khỏe · Sáng Nhẹ","title":"Bản tin tuần & chuỗi 5 email thử thách 7 ngày — Sáng Nhẹ","summary":"Một bản tin tuần mẫu và chuỗi email đồng hành người tham gia thử thách.","body":"## Bản tin tuần\nMột động tác nhỏ, một mẹo ngồi đúng, một câu hỏi từ người đọc.\n\n## Chuỗi 5 email thử thách 7 ngày\nEmail chào, ngày 1 và 2, giữa thử thách, hoàn thành và bước tiếp theo.","why":"Giọng gần gũi, nhắc người đọc dừng lại khi đau và không hứa kết quả cơ thể."},{"id":"ld-product","category":"Landing & Sales Page","featured":false,"industry":"Mỹ phẩm · Lúa Dịu","title":"Trang sản phẩm kem dưỡng — Lúa Dịu","summary":"Trang sản phẩm tập trung vào bảng thành phần minh bạch và cách dùng.","body":"## Tiêu đề\nKem dưỡng ít thành phần cho làn da hay bị phản ứng\n\n## Gồm\nBảng thành phần đầy đủ, cách dùng, lưu ý thử trước và câu hỏi thường gặp.","why":"Ngành mỹ phẩm cần minh bạch: không hứa chữa trị, chỉ mô tả cách dùng và thành phần."},{"id":"sg-sn-squeeze","category":"Squeeze Page","featured":false,"industry":"Kế toán · Sức khỏe","title":"Squeeze page — Sổ Gọn & Sáng Nhẹ","summary":"Hai trang đăng ký: bảng kiểm thu chi cho cửa hàng nhỏ và bản hướng dẫn 3 động tác tại bàn.","body":"## Sổ Gọn\nBảng kiểm thu chi cuối tháng cho cửa hàng nhỏ.\n\n## Sáng Nhẹ\nThẻ 3 động tác tại bàn làm việc.","why":"Mỗi trang một lời hứa nhỏ và một ô email."},{"id":"ads-more","category":"Quảng cáo Facebook","featured":false,"industry":"Nhiều ngành","title":"Quảng cáo Facebook — Lúa Dịu / Viết Mỗi Ngày / Sổ Gọn / Sáng Nhẹ","summary":"Mỗi thương hiệu 3 đến 5 bản quảng cáo cho các góc tiếp cận khác nhau.","body":"## Lúa Dịu\nGóc: Đọc bảng thành phần trước khi mua.\n\n## Viết Mỗi Ngày\nGóc: 40 phút cho một email là quá lâu.\n\n## Sổ Gọn\nGóc: Cuối tháng biết mình lời hay lỗ.\n\n## Sáng Nhẹ\nGóc: 10 phút trước khi mở laptop.","why":"Mỗi bộ quảng cáo thử vài góc để chọn góc phù hợp nhất khi chạy thật."},{"id":"blog-more","category":"Blog & Website","featured":false,"industry":"Mỹ phẩm · Giáo dục","title":"Blog: đọc bảng thành phần (Lúa Dịu) & 7 câu mở đầu email (Viết Mỗi Ngày)","summary":"Hai bài blog hữu ích trước, bán sau.","body":"## Cách đọc bảng thành phần\nHướng dẫn nhìn 3 dòng đầu và các thành phần cần lưu ý nếu da hay phản ứng.\n\n## 7 câu mở đầu email tiếng Anh\nBảy cách mở đầu, kèm ví dụ cho tình huống nhờ, nhắc, cảm ơn.","why":"Bài trả lời câu hỏi khách hay hỏi, rồi mới dẫn về sản phẩm."},{"id":"web-copy","category":"Blog & Website","featured":false,"industry":"Nhiều ngành","title":"Trang chủ & trang giới thiệu website","summary":"Viết Mỗi Ngày, Sổ Gọn, Lúa Dịu, Nhà Mộc, Hoa Nắng.","body":"Năm bộ chữ cho trang chủ và trang giới thiệu, mỗi bộ có tiêu đề, lợi ích chính, lý do tin và nút kêu gọi.","why":"Doanh nghiệp nhỏ cần website nói rõ họ là ai và giúp được gì trong vài giây."}];
+var SERVICES=[
+ ['Email bán hàng lẻ','Một email, tiêu đề và đoạn xem trước, hai phương án tiêu đề để thử.','Ra mắt sản phẩm, khuyến mãi, nhắc quay lại.','2 đến 3 ngày làm việc'],
+ ['Chuỗi email','3 đến 8 email có kế hoạch từng email, mục tiêu và lịch gửi.','Chào mừng khách mới, ra mắt khóa học, chiến dịch dịp lễ.','5 đến 10 ngày làm việc'],
+ ['Landing page','Toàn bộ chữ cho một trang: tiêu đề, lợi ích, bằng chứng, hỏi đáp, nút kêu gọi.','Khóa học, dịch vụ, chương trình đăng ký.','5 đến 7 ngày làm việc'],
+ ['Quảng cáo Facebook','3 đến 5 bản quảng cáo với tiêu đề, nội dung chính, mô tả và nút.','Thử nhiều góc tiếp cận cho cùng một sản phẩm.','3 đến 4 ngày làm việc'],
+ ['Bài blog','Một bài 700 đến 1.200 chữ, có dàn ý và mô tả meta.','Phễu nội dung và trả lời câu hỏi khách hay hỏi.','4 đến 5 ngày làm việc'],
+ ['Nội dung website','Trang chủ và trang giới thiệu.','Doanh nghiệp nhỏ mới làm website.','5 đến 8 ngày làm việc']];
+var FAQ=[
+ ['Bạn nhận những loại dự án nào?','Email bán hàng (lẻ và chuỗi), landing page, quảng cáo Facebook, bài blog và nội dung website. Mảng mình làm kỹ nhất là email và landing page, trong ba ngành: mỹ phẩm, giáo dục, sức khỏe.'],
+ ['Bạn mới bắt đầu, vậy tôi phải tin bạn thế nào?','Mình không giấu việc mình đang ở đầu con đường copywriting. Vì vậy mình để bạn tự kiểm chứng: xem 6 bộ bài mẫu, hoặc nhận một email mẫu miễn phí trước khi quyết định. Ưng thì làm tiếp, không ưng thì bạn không mất gì.'],
+ ['Thời gian giao bài là bao lâu?','Tùy loại: email lẻ 2 đến 3 ngày làm việc, landing page 5 đến 7 ngày, chuỗi email 5 đến 10 ngày. Ngày giao bản nháp được chốt ngay từ đầu, nếu có vướng mình báo sớm.'],
+ ['Giá như thế nào?','Giá phụ thuộc phạm vi công việc (số email, độ dài trang, mức độ nghiên cứu). Bạn gửi brief, mình báo giá cụ thể trong vòng 24 giờ làm việc.'],
+ ['Bạn sửa bài mấy lần?','2 vòng chỉnh sửa nằm trong giá. Nếu cần thêm, mình báo trước phần chi phí phát sinh, không tự tính.'],
+ ['Bạn có dùng AI để viết không?','Mình dùng AI như công cụ hỗ trợ (gợi ý góc tiếp cận, rà lỗi), còn nghiên cứu khách hàng, chọn ý và chịu trách nhiệm cho từng câu chữ là việc của mình. Nếu bạn muốn không dùng AI trong dự án, cứ nói ở bước brief.'],
+ ['Bạn có bảo mật thông tin khách hàng không?','Có. Thông tin bạn gửi chỉ dùng cho dự án của bạn. Nếu cần, mình sẵn sàng ký thỏa thuận bảo mật đơn giản.'],
+ ['Nếu tôi không hài lòng với bản nháp thì sao?','Mình gửi ý tưởng và tiêu đề nháp trước khi viết dài, nên lệch hướng thường được bắt sớm. Nếu bản nháp vẫn chưa đúng ý, bạn nói rõ chỗ nào chưa ổn, mình sửa trong 2 vòng đã cam kết.'],
+ ['Có nhận viết bằng tiếng Anh không?','Hiện mình tập trung viết tiếng Việt. Với tiếng Anh, bạn nhắn mình trước để mình xem dự án có phù hợp không.']];
+var NEEDS=['Email bán hàng','Landing page','Quảng cáo Facebook','Blog','Website','Email mẫu miễn phí'];
+var CATS=['Tất cả','Email','Landing & Sales Page','Squeeze Page','Quảng cáo Facebook','Blog & Website'];
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* marquee */
+(function(){var w=['Email bán hàng','Landing page','Sales page','Quảng cáo Facebook','Blog','Nội dung website'],h='';
+ for(var r=0;r<2;r++)w.forEach(function(x){h+='<span>'+x+'</span><span><b>✦</b></span>'});
+ $('marq').innerHTML=h+h;})();
+
+/* services */
+$('services').innerHTML=SERVICES.map(function(s){return '<article class="card"><h3>'+s[0]+'</h3><p><b>Gồm:</b> '+s[1]+'</p><p><b>Phù hợp với:</b> '+s[2]+'</p><p class="time">⏱ '+s[3]+'</p></article>'}).join('');
+
+/* samples */
+var cat='Tất cả',showMore=false;
+function renderFilters(){$('filters').innerHTML=CATS.map(function(c){return '<button type="button" aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')}
+function renderSamples(){
+  var list=SAMPLES.filter(function(s){return cat==='Tất cả'||s.category===cat});
+  var feat=list.filter(function(s){return s.featured}),ex=list.filter(function(s){return !s.featured});
+  var vis=(showMore||cat!=='Tất cả')?feat.concat(ex):feat;
+  $('sgrid').innerHTML=vis.map(function(s){return '<article class="scard"><div><div class="tags"><span class="badge">Bài mẫu</span><span class="ind">'+esc(s.industry)+'</span></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.summary)+'</p></div><button class="read" type="button" data-id="'+s.id+'">Đọc toàn văn bài mẫu <span aria-hidden="true">→</span></button></article>'}).join('');
+  var m=document.querySelector('.more');m.style.display=(cat==='Tất cả'&&ex.length)?'flex':'none';
+  $('moreBtn').textContent=showMore?'Thu gọn':'Xem thêm bài mẫu';
+}
+$('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderFilters();renderSamples()});
+$('moreBtn').addEventListener('click',function(){showMore=!showMore;renderSamples()});
+var lastFocus=null;
+$('sgrid').addEventListener('click',function(e){
+  var b=e.target.closest('.read');if(!b)return;
+  var s=SAMPLES.filter(function(x){return x.id===b.dataset.id})[0];if(!s)return;
+  lastFocus=b;$('mind').textContent='Bài mẫu · '+s.industry;$('mtitle').textContent=s.title;$('mwhy').textContent=s.why;
+  $('mpaper').innerHTML=s.body.split('\n').map(function(l){return l.indexOf('## ')===0?'<h4>'+esc(l.slice(3))+'</h4>':(l.trim()===''?'<div class="sp"></div>':'<p>'+esc(l)+'</p>')}).join('');
+  $('modal').classList.add('open');document.body.style.overflow='hidden';$('mclose').focus();
+});
+function closeModal(){$('modal').classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+$('mclose').addEventListener('click',closeModal);
+$('modal').addEventListener('click',function(e){if(e.target===$('modal'))closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('modal').classList.contains('open'))closeModal()});
+renderFilters();renderSamples();
+
+/* faq */
+$('faq').innerHTML=FAQ.map(function(f,i){return '<div class="q"><button type="button" aria-expanded="'+(i===0)+'" aria-controls="a'+i+'">'+f[0]+'</button><div class="a" id="a'+i+'">'+f[1]+'</div></div>'}).join('');
+$('faq').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var o=b.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('#faq button').forEach(function(x){x.setAttribute('aria-expanded','false')});b.setAttribute('aria-expanded',String(!o))});
+
+/* form */
+var need=NEEDS[0];
+function renderChips(){$('chips').innerHTML=NEEDS.map(function(n){return '<button type="button" aria-pressed="'+(n===need)+'" data-n="'+n+'">'+n+'</button>'}).join('')}
+renderChips();
+$('chips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;need=b.dataset.n;renderChips()});
+function setNeed(n){need=n;renderChips()}
+$('freeBtn').addEventListener('click',function(){setNeed('Email mẫu miễn phí')});
+document.querySelectorAll('[data-need]').forEach(function(a){a.addEventListener('click',function(){setNeed(a.dataset.need)})});
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,v=function(n){return f.elements[n].value.trim()};
+  if(!v('name')||!v('what')||!/^\S+@\S+\.\S+$/.test(v('email'))){$('result').style.display='block';$('result').innerHTML='Bạn điền giúp mình tên thương hiệu, sản phẩm và một email hợp lệ nhé.';return}
+  var t='1. Tên và thương hiệu: '+v('name')+'\n2. Bán gì, cho ai: '+v('what')+'\n3. Cần viết: '+need+'\n4. Hạn nhận bản nháp: '+(v('deadline')||'chưa rõ')+'\n5. Email liên hệ: '+v('email');
+  var href='mailto:elenahooks.media@gmail.com?subject='+encodeURIComponent('Brief cho Elena')+'&body='+encodeURIComponent(t);
+  $('result').style.display='block';
+  $('result').innerHTML='Brief đã soạn xong. Trang này chưa gửi được thay bạn: hãy gửi tới <b>elenahooks.media@gmail.com</b> (<a href="'+href+'">mở ứng dụng email</a> hoặc bấm sao chép).<pre>'+esc(t)+'</pre><button type="button" class="btn ghost" id="copyBtn">Sao chép brief</button>';
+  $('copyBtn').addEventListener('click',function(){try{navigator.clipboard.writeText(t).then(function(){$('copyBtn').textContent='Đã sao chép'},function(){$('copyBtn').textContent='Hãy chọn và sao chép thủ công'})}catch(_){$('copyBtn').textContent='Hãy chọn và sao chép thủ công'}});
+});
+
+/* nav highlight */
+(function(){var links=document.querySelectorAll('.pill a[data-s]');
+ if(!('IntersectionObserver' in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(l){l.classList.toggle('on',l.dataset.s===e.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});
+ links.forEach(function(l){var s=document.getElementById(l.dataset.s);if(s)io.observe(s)});})();
+
+/* background light */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var hero=$('hero'),c=$('bg'),ctx=c.getContext('2d'),W=0,H=0,run=true;
+  var blobs=[{x:.22,y:.72,r:.55,c:'127,227,207',s:.00018,p:0},{x:.74,y:.5,r:.5,c:'255,183,138',s:.00013,p:2},{x:.5,y:.95,r:.62,c:'90,140,255',s:.00011,p:4}];
+  var motes=[];for(var i=0;i<70;i++)motes.push({x:Math.random(),y:Math.random(),z:Math.random(),s:.00002+Math.random()*.00006});
+  function size(){var r=c.getBoundingClientRect();W=c.width=Math.max(300,Math.round(r.width/2));H=c.height=Math.max(200,Math.round(r.height/2))}
+  function draw(t){ctx.globalCompositeOperation='source-over';ctx.fillStyle='#06090B';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+    blobs.forEach(function(b){var x=(b.x+Math.sin(t*b.s+b.p)*.12)*W,y=(b.y+Math.cos(t*b.s*1.3+b.p)*.08)*H,r=b.r*Math.max(W,H)*.6,g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+b.c+',.36)');g.addColorStop(1,'rgba('+b.c+',0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)});
+    motes.forEach(function(m){if(!reduce){m.y-=m.s*16;if(m.y<-.02){m.y=1.02;m.x=Math.random()}}var x=(m.x+Math.sin(t*.0004+m.z*9)*.01)*W,y=m.y*H;ctx.fillStyle='rgba(255,236,215,'+(.25+m.z*.5)+')';ctx.beginPath();ctx.arc(x,y,.6+m.z*1.8,0,6.283);ctx.fill()})}
+  function loop(t){if(run)draw(t);if(!reduce)requestAnimationFrame(loop)}
+  size();draw(0);window.addEventListener('resize',function(){size();draw(0)});
+  if(!reduce){requestAnimationFrame(loop);if('IntersectionObserver' in window)new IntersectionObserver(function(e){run=e[0].isIntersecting}).observe(hero)}
+  var glow=$('glow');hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();glow.style.left=(e.clientX-r.left)+'px';glow.style.top=(e.clientY-r.top)+'px'});
+})();
+</script>
+</body>
+</html>
